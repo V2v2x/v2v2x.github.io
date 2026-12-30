@@ -1,0 +1,59 @@
+{{ define "main" }} {{ $limit := 5 }} {{ $isChinese := eq .Site.Language.Lang
+"zh" }}
+
+<header class="page-header">
+  <h1>{{ if $isChinese }} 分类 {{ else }} Categories {{ end }}</h1>
+</header>
+
+<div class="category-grid">
+  {{ range .Data.Terms.Alphabetical }} {{ $pages := .Pages.ByDate.Reverse }}
+
+  <section class="category-group">
+    <h2 class="category-title">
+      <a href="{{ .Page.RelPermalink }}">
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path
+            d="M3 7V5a2 2 0 0 1 2-2h4l3 3h7a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"
+          />
+        </svg>
+
+        <span>{{ .Page.Title }}</span>
+
+        <span class="category-count"> ({{ len $pages }}) </span>
+      </a>
+    </h2>
+
+    <ul class="category-posts">
+      {{ range first $limit $pages }}
+
+      <li>
+        <a href="{{ .RelPermalink }}" title="{{ .Title }}"> {{ .Title }} </a>
+      </li>
+
+      {{ end }}
+    </ul>
+
+    {{ if gt (len $pages) $limit }}
+
+    <div class="category-more">
+      <a href="{{ .Page.RelPermalink }}">
+        {{ if $isChinese }} 更多 » {{ else }} More » {{ end }}
+      </a>
+    </div>
+
+    {{ end }}
+  </section>
+
+  {{ end }}
+</div>
+
+{{ end }}

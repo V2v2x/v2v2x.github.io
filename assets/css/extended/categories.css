@@ -1,0 +1,98 @@
+/* ====================
+   Categories Page
+   ==================== */
+
+/* Grid layout */
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px 40px;
+  margin-top: 40px;
+  margin-bottom: 40px;
+}
+
+/* Category group */
+
+.category-group {
+  min-width: 0;
+}
+
+/* Category title */
+
+.category-title {
+  margin-bottom: 20px;
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.category-title a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--primary);
+}
+
+.category-title svg {
+  flex-shrink: 0;
+}
+
+/* Article count */
+
+.category-count {
+  font-size: 14px;
+  font-weight: normal;
+  color: var(--secondary);
+}
+
+/* Article list */
+
+.category-posts {
+  list-style: none;
+  padding-left: 30px;
+  margin: 0;
+}
+
+.category-posts li {
+  margin-bottom: 12px;
+  line-height: 1.6;
+}
+
+.category-posts a {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 16px;
+  color: var(--primary);
+}
+
+/* Hover effects */
+
+.category-posts a:hover,
+.category-title a:hover,
+.category-more a:hover {
+  text-decoration: underline;
+}
+
+/* More link */
+
+.category-more {
+  margin-top: 16px;
+  text-align: right;
+  font-size: 14px;
+  color: var(--secondary);
+}
+
+/* Responsive layout */
+
+@media screen and (max-width: 640px) {
+  .category-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .category-title {
+    font-size: 20px;
+  }
+}

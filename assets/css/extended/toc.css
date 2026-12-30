@@ -1,0 +1,66 @@
+/* =========================
+   Right Sidebar TOC
+   ========================= */
+
+@media screen and (min-width: 1360px) {
+  .post-single .toc {
+    /* Position */
+    position: fixed;
+    top: 120px;
+    left: calc(50% + var(--main-width) / 2 + 40px);
+
+    /* Size */
+    width: 240px;
+    max-height: calc(100vh - 160px);
+
+    /* Scrolling */
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    /* Appearance */
+    margin: 0;
+    padding: 0 0 0 16px;
+    background: transparent;
+    border: none;
+    border-left: 1px solid var(--border);
+    border-radius: 0;
+
+    /* Typography */
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  /* TOC Title */
+  .post-single .toc details summary {
+    margin: 0 0 12px 0;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  /* TOC Content */
+  .post-single .toc .inner {
+    margin: 0;
+    padding: 0;
+  }
+
+  /* TOC Links */
+  .post-single .toc a {
+    color: var(--secondary);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  .post-single .toc a:hover {
+    color: var(--primary);
+  }
+
+  /* Nested Headings */
+  .post-single .toc ul {
+    list-style: none;
+    padding-left: 12px;
+  }
+
+  .post-single .toc li {
+    margin: 4px 0;
+  }
+}

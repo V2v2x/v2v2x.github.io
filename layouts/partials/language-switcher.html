@@ -1,0 +1,55 @@
+{{- $page := . }} {{- $currentLang := .Lang }}
+
+<details class="language-switcher">
+  <summary
+    class="language-toggle"
+    aria-label="Language / 语言"
+    title="Language / 语言"
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <circle cx="12" cy="12" r="10" />
+      <path d="M2 12h20" />
+      <ellipse cx="12" cy="12" rx="4" ry="10" />
+    </svg>
+  </summary>
+
+  <div class="language-menu">
+    {{- range hugo.Sites }} {{- $lang := .Language.Lang }} {{- $url :=
+    .Home.RelPermalink }} {{- range $page.AllTranslations }} {{- if eq .Lang
+    $lang }} {{- $url = .RelPermalink }} {{- end }} {{- end }}
+
+    <a
+      href="{{ $url }}"
+      lang="{{ $lang }}"
+      {{
+      if
+      eq
+      $lang
+      $currentLang
+      }}
+      aria-current="true"
+      {{
+      end
+      }}
+    >
+      <span class="language-check">
+        {{ if eq $lang $currentLang }}✓{{ end }}
+      </span>
+
+      {{ .Language.Label }}
+    </a>
+    {{- end }}
+  </div>
+</details>
+
+<script src="{{ "js/language-switcher.js" | relURL }}" defer></script>

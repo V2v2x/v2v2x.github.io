@@ -1,0 +1,9 @@
+.post-categories a {
+  color: var(--secondary);
+  text-decoration: none;
+}
+
+.post-categories a:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
